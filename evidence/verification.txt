@@ -1,0 +1,24 @@
+Verification performed 2026-11-18 (UTC) against the real Kaggle Orders dataset.
+
+Command: docker compose exec -T airflow-scheduler python -m pytest -q tests
+Observed result: 27 passed in 12.80s
+Coverage: category item sums, metadata exclusion, invalid inputs, data preparation,
+atomic arrivals, no-op unchanged files, multi-day batch, out-of-order arrivals,
+checkpoint replay, lost Redis state, interrupted publication recovery, cache misses,
+Spark-free lookup, complete/incomplete cache publication, stale-owner fencing.
+
+Command: python scripts/verify_outputs.py
+Observed result: both full and incremental output match independent Python sums
+for every group: 5,000 orders, 21,574 groups, 53,107 items. No duplicate groups.
+Machine-readable result: aggregation_verification.json
+
+Airflow: 37 successful incremental runs, 3 successful training runs, 2 successful
+cache refresh runs; zero failed or running runs at final capture. All DAGs paused.
+Genuine run records and job logs: airflow_runs.json and run_summary.json.
+
+Prediction request: day=0, hour=12, category="fresh fruits"
+Final direct and cached prediction: 57.50970360555901 items.
+Both use model version 20261118T172835769193Z-c7c700ba.
+Raw responses: ../part3/logs/inference.json and ../part4/logs/cached_inference.json
+Cache publication: 22,512 keys (7 days * 24 hours * 134 categories).
+The cache expires after 300 seconds while its DAG is paused; refresh before reuse.

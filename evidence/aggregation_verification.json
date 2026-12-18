@@ -1,0 +1,14 @@
+{
+  "full": {
+    "orders": 5000,
+    "groups": 21574,
+    "items": 53107,
+    "exact_match": true
+  },
+  "incremental": {
+    "orders": 5000,
+    "groups": 21574,
+    "items": 53107,
+    "exact_match": true
+  }
+}

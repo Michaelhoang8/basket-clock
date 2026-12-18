@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.state/
+tmp/
+part0/data/
+part1/data/
+part2/data/
+part3/models/
+artifacts/
+output/

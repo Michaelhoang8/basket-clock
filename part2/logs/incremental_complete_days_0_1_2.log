@@ -1,0 +1,33 @@
+ INFO - ::group::Log message source details
+*** Found local files:
+***   * /opt/airflow/logs/dag_id=orders_incremental/run_id=scheduled__2026-11-18T17:24:56+00:00/task_id=run_job/attempt=1.log
+ INFO - ::endgroup::
+[2026-11-18T17:25:08.775+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-18T17:25:08.796+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: orders_incremental.run_job scheduled__2026-11-18T17:24:56+00:00 [queued]>
+[2026-11-18T17:25:08.805+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: orders_incremental.run_job scheduled__2026-11-18T17:24:56+00:00 [queued]>
+[2026-11-18T17:25:08.806+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 2
+[2026-11-18T17:25:08.822+0000] {taskinstance.py:2890} INFO - Executing <Task(BashOperator): run_job> on 2026-11-18 17:24:56+00:00
+[2026-11-18T17:25:08.829+0000] {standard_task_runner.py:72} INFO - Started process 561 to run task
+[2026-11-18T17:25:08.833+0000] {standard_task_runner.py:104} INFO - Running: ['***', 'tasks', 'run', 'orders_incremental', 'run_job', 'scheduled__2026-11-18T17:24:56+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/orders_incremental.py', '--cfg-path', '/tmp/tmpogtnj8p1']
+[2026-11-18T17:25:08.835+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask run_job
+[2026-11-18T17:25:08.882+0000] {task_command.py:467} INFO - Running <TaskInstance: orders_incremental.run_job scheduled__2026-11-18T17:24:56+00:00 [running]> on host a71076787f80
+[2026-11-18T17:25:08.965+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='assignment3' AIRFLOW_CTX_DAG_ID='orders_incremental' AIRFLOW_CTX_TASK_ID='run_job' AIRFLOW_CTX_EXECUTION_DATE='2026-11-18T17:24:56+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-18T17:24:56+00:00'
+[2026-11-18T17:25:08.966+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-18T17:25:08.993+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-11-18T17:25:08.994+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'python "/opt/pipeline/part2/processing/incremental/aggregate.py"']
+[2026-11-18T17:25:09.005+0000] {subprocess.py:99} INFO - Output:
+[2026-11-18T17:25:09.758+0000] {subprocess.py:106} INFO - /home/***/.local/lib/python3.11/site-packages/pyspark/bin/load-spark-env.sh: line 68: ps: command not found
+[2026-11-18T17:25:10.731+0000] {subprocess.py:106} INFO - Setting default log level to "WARN".
+[2026-11-18T17:25:10.731+0000] {subprocess.py:106} INFO - To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[2026-11-18T17:25:10.829+0000] {subprocess.py:106} INFO - 26/11/18 17:25:10 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[2026-11-18T17:25:13.478+0000] {subprocess.py:106} INFO - 26/11/18 17:25:13 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+[2026-11-18T17:25:20.582+0000] {subprocess.py:106} INFO - 
+[Stage 0:>                                                          (0 + 2) / 2]
+                                                                                
+{"event": "incremental_complete", "last_processed_day": 2, "new_days": [0, 1, 2], "processed_days": [0, 1, 2], "reset": true, "rows": 9112}
+[2026-11-18T17:25:21.341+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-11-18T17:25:21.372+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-18T17:25:21.372+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=orders_incremental, task_id=run_job, run_id=scheduled__2026-11-18T17:24:56+00:00, execution_date=20261118T172456, start_date=20261118T172508, end_date=20261118T172521
+[2026-11-18T17:25:21.447+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-18T17:25:21.465+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-11-18T17:25:21.466+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
