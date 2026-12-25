@@ -26,8 +26,8 @@ item to order. Then the season plays out with the sales that really happened.
 - The season runs from 1 September to 9 December, because the records stop on 9 December 2011. An item counts as
   Christmas if its name says so. The 97 items sold at least 200 units in 2010 and were still on sale in 2011.
 - The second order averages two guesses for the rest of the season: the same as last year, and this year's first
-  four weeks scaled up by how the whole range sold last year. That even split was picked in advance and not tuned,
-  but it has only been tried on one Christmas.
+  four weeks scaled up by how the whole range sold last year. The even split was the best of three mixes I tried (£98,118,
+  against £95,450 for this year only and £94,792 for last year only), and there is only one Christmas to test it on.
 - The records show prices, not what the shop paid. Profit assumes each item costs half its price and leftovers fetch
   a quarter of it. Both can be changed on the page.
 - Records show what sold, not what people wanted. If an item ran out in 2011, its real demand was higher.
