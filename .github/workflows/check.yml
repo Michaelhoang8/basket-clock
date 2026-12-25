@@ -11,6 +11,10 @@ permissions:
 jobs:
   pipeline:
     runs-on: ubuntu-24.04
+    services:
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -28,6 +32,9 @@ jobs:
         env:
           PYTHONPATH: .
           SPARK_LOCAL_IP: 127.0.0.1
+          REDIS_URL: redis://127.0.0.1:6379/0
+          CACHE_REDIS_URL: redis://127.0.0.1:6379/1
+          TEST_REDIS_URL: redis://127.0.0.1:6379/14
   page:
     runs-on: ubuntu-24.04
     steps:
