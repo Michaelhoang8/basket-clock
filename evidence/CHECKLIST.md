@@ -5,11 +5,11 @@ These screenshots were captured from the running Airflow 2.10.5 interface on Nov
 | Evidence | File | What it demonstrates |
 | --- | --- | --- |
 | All three DAGs | [Airflow overview](airflow_all_success.jpg) | Four-second aggregation and 20-second training/cache schedules, successful runs, all three DAGs paused after the demo |
-| Part 2 running DAG (required) | [Incremental DAG](../part2/screenshots/01_incremental_dag_running.jpg) | Enabled incremental DAG, four-second schedule, and 12 successful runs at capture time |
+| Part 2 running DAG | [Incremental DAG](../part2/screenshots/01_incremental_dag_running.jpg) | Enabled incremental DAG, four-second schedule, and 12 successful runs at capture time |
 | Part 2 initial three days | [Initial batch log](../part2/screenshots/02_days_0_1_2.jpg) | Days `[0,1,2]`, checkpoint `2`, 9,112 aggregate rows, and process return code 0 |
 | Part 2 new arrivals | [New-day batch log](../part2/screenshots/03_new_day_arrival.jpg) | Days `[4,5]` processed together, checkpoint advancing to `5`, and process return code 0 |
 | Part 2 no new days | [No-op log](../part2/screenshots/04_no_new_days.jpg) | Successful no-op after all available days were processed |
-| Part 3 successful DAG (required) | [Training DAG](../part3/screenshots/01_training_dag_success.jpg) | Three successful scheduled training runs and the 20-second interval |
+| Part 3 successful DAG | [Training DAG](../part3/screenshots/01_training_dag_success.jpg) | Three successful scheduled training runs and the 20-second interval |
 | Part 4 successful refresh | [Cache DAG](../part4/screenshots/01_cache_dag_success.jpg) | Two successful scheduled cache-refresh runs and the 20-second interval |
 
 ## Saved verification evidence

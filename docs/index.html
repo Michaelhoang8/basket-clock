@@ -3,230 +3,176 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Basket Clock: when 5,000 grocery orders happened</title>
+<title>Basket Clock</title>
+<meta name="description" content="A watermelon with 5,000 seeds. Each one is a real grocery order, sitting at the hour somebody made it.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231d7a3e'/><circle cx='16' cy='16' r='12.5' fill='%23e8f7c8'/><circle cx='16' cy='16' r='11' fill='%23ff4f63'/><path stroke='%2325120f' stroke-width='2.4' stroke-linecap='round' d='M16 8v2M22 14h1M11 20l-1 1M20 21l1 1'/></svg>">
 <style>
-@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2")}
-:root{
-  --spruce:#0f2a29; --deck:#143634; --rail:#1d4744; --line:#2b5a56;
-  --ink:#eaf2ef; --soft:#a9c2bc; --dim:#7d9a94;
-  --marigold:#f2c14e; --frost:#8fd3d1; --coral:#ff8a65;
-}
+@font-face{font-family:Coiny;font-display:swap;src:url(fonts/Coiny.woff2) format("woff2")}
+@font-face{font-family:Varela;font-display:swap;src:url(fonts/VarelaRound.woff2) format("woff2")}
+:root{--rind:#1d7a3e;--stripe:#0f5a2c;--lime:#c9ec74;--pith:#effad2;--flesh:#ff4f63;--deep:#e0324a;--seed:#25120f}
 *{box-sizing:border-box}
-html{background:var(--spruce);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-body{margin:0;line-height:1.5}
-a{color:var(--frost)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-header.hero{padding-top:56px;padding-bottom:28px}
-.kicker{color:var(--soft);font-size:15px;margin:0 0 10px}
-h1{font-stretch:125%;font-weight:850;font-size:clamp(44px,7vw,92px);line-height:.92;letter-spacing:-.02em;margin:0 0 18px;max-width:11ch}
-.lede{font-size:19px;color:var(--soft);max-width:62ch;margin:0}
-.lede b{color:var(--ink);font-weight:600}
-.board{margin-top:34px;background:var(--deck);border-radius:14px;padding:22px 22px 16px;position:relative}
-.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-.board-head h2{margin:0;font-size:18px;font-weight:650}
-.toggle{display:inline-flex;background:var(--spruce);border-radius:999px;padding:3px}
-.toggle button{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:14px;color:var(--soft)}
-.toggle button[aria-pressed=true]{background:var(--rail);color:var(--ink)}
-svg text{fill:var(--dim);font-family:"Archivo",sans-serif;font-size:11px}
-.legend{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px;margin-top:8px}
-.legend .ramp{height:8px;width:160px;border-radius:4px;background:linear-gradient(90deg,#1b403d,#5e6a3c,#b5933f,#f2c14e)}
-.tip{position:absolute;pointer-events:none;background:#0a1d1c;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5}
-.tip b{display:block;font-size:15px}
-section.band{padding:64px 0 8px}
-section.band h2{font-stretch:112%;font-weight:800;font-size:clamp(28px,3.6vw,40px);margin:0 0 8px;letter-spacing:-.01em}
-section.band > .wrap > p.sub{color:var(--soft);max-width:64ch;margin:0 0 26px;font-size:17px}
-.runs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.run{background:var(--deck);border-radius:12px;padding:16px 16px 14px;position:relative}
-.run .days{display:flex;gap:4px;margin:10px 0 12px}
-.run .days span{width:16px;height:16px;border-radius:4px;background:var(--rail)}
-.run .days span.old{background:#3e6b4b}
-.run .days span.new{background:var(--marigold)}
-.run h3{margin:0;font-size:16px;font-weight:650}
-.run p{margin:0;color:var(--soft);font-size:14px}
-.run .n{font-size:26px;font-weight:750;color:var(--ink)}
-.flow{display:flex;gap:0;margin:22px 0 0;flex-wrap:wrap}
-.flow div{flex:1;min-width:180px;padding:14px 16px;border-top:3px solid var(--line);color:var(--soft);font-size:14px}
-.flow div strong{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
-.two{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
-.panel{background:var(--deck);border-radius:14px;padding:20px}
-.bars{list-style:none;margin:0;padding:0}
-.bars li{display:grid;grid-template-columns:1fr 54px;gap:8px;align-items:center;padding:5px 0;font-size:14px}
-.bars li button{all:unset;cursor:pointer;display:block}
-.bars li .lab{color:var(--soft)}
-.bars li[aria-current=true] .lab{color:var(--ink);font-weight:650}
-.bars li .bar{height:6px;border-radius:3px;background:var(--rail);margin-top:5px;overflow:hidden}
-.bars li .bar i{display:block;height:100%;background:var(--marigold);border-radius:3px}
-.bars li .v{text-align:right;color:var(--soft)}
-.key{display:flex;gap:18px;color:var(--soft);font-size:13px;margin:4px 0 6px}
-.key span::before{content:"";display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--marigold)}
-.key span.p::before{background:var(--frost)}
-.verdict{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
-.mae{display:grid;gap:14px}
-.mae .row{display:grid;grid-template-columns:200px 1fr 56px;gap:12px;align-items:center;font-size:15px}
-.mae .track{height:14px;background:var(--spruce);border-radius:4px;overflow:hidden}
-.mae .track i{display:block;height:100%;border-radius:4px;background:var(--rail)}
-.mae .row.model .track i{background:var(--coral)}
-.mae .row.best .track i{background:var(--frost)}
-.mae .row b{font-weight:700;text-align:right}
-.says{font-size:19px;line-height:1.45;margin:0}
-.says em{font-style:normal;color:var(--marigold)}
-.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.check{background:var(--deck);border-radius:12px;padding:18px}
-.check .n{font-size:30px;font-weight:800;font-stretch:112%}
-.check p{margin:2px 0 0;color:var(--soft);font-size:14px}
-footer{padding:64px 0 48px;color:var(--dim);font-size:14px}
-footer p{max-width:70ch}
-@media (max-width:900px){.runs{grid-template-columns:repeat(2,1fr)}.two,.verdict{grid-template-columns:1fr}.checks{grid-template-columns:repeat(2,1fr)}.mae .row{grid-template-columns:130px 1fr 50px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.cell{transition:opacity .5s}
+body{margin:0;background:var(--pith);color:var(--seed);font:400 18px/1.6 Varela,sans-serif}
+a{color:inherit}
+.in{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Coiny,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6.3vw,84px)}
+h2{font-size:clamp(34px,4.6vw,58px)}
+p{margin:14px 0 0;max-width:60ch}
+.rind{background:var(--rind);color:#fff;position:relative;overflow:hidden}
+.rind>svg{position:absolute;inset:0;width:100%;height:100%}
+.top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:30px;align-items:center;padding-top:34px;padding-bottom:44px}
+.melon{position:relative}
+.melon canvas{display:block;width:100%;aspect-ratio:1;touch-action:manipulation}
+.count{margin-top:26px;min-height:104px;font:400 26px/1.25 Coiny}
+.count b{display:block;font-size:64px;line-height:1;font-weight:400;color:var(--lime)}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+button{font:400 19px/1 Coiny,sans-serif;color:var(--seed);background:#fff;border:0;border-radius:99px;padding:13px 17px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--flesh);color:#fff}
+.rind button[aria-pressed=true]{background:var(--lime);color:var(--seed)}
+:focus-visible{outline:4px solid #ffb100;outline-offset:3px}
+section{padding:78px 0 0}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:20px 54px;align-items:center}
+.foods{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px}
+.key i{display:inline-block;width:30px;height:14px;margin-right:8px;background:var(--flesh);border-radius:3px;vertical-align:-1px}
+.key span+span i{background:none;border-top:4px dashed var(--stripe);height:0;border-radius:0;vertical-align:5px}
+.pick svg{width:100%;overflow:visible}
+.pick text{font:400 17px Varela;fill:var(--seed);text-anchor:middle}
+.runs{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:34px;list-style:none;padding:0}
+.runs svg{display:block;width:100%;max-width:170px;margin-bottom:12px}
+.runs strong{display:block;font:400 24px/1.1 Coiny}
+.miss{list-style:none;margin:30px 0 0;padding:0;max-width:900px}
+.miss li{margin-top:16px}
+.miss i{display:flex;align-items:center;justify-content:flex-end;height:50px;margin-top:4px;padding:3px 18px 0;border-radius:0 99px 99px 0;background:var(--flesh);box-shadow:inset 0 0 0 6px var(--rind),inset 0 0 0 11px var(--pith);color:#fff;font:400 26px/1 Coiny}
+.more{background:var(--lime);margin-top:86px;padding:54px 0 60px}
+.more ul{margin:16px 0 0;padding-left:20px;max-width:70ch}.more li{margin:8px 0}
+.game{display:inline-block;margin-top:20px;font:400 24px/1 Coiny;background:var(--seed);color:#fff;text-decoration:none;border-radius:99px;padding:18px 26px 14px}
+@media(max-width:900px){.top,.pick{grid-template-columns:minmax(0,1fr)}.runs{grid-template-columns:repeat(2,1fr)}section{padding-top:58px}}
 </style>
 </head>
 <body>
-<header class="hero wrap">
-  <p class="kicker">A Spark, Airflow and Redis data pipeline</p>
-  <h1>When do people fill their baskets?</h1>
-  <p class="lede"><b>5,000 real grocery orders</b> and <b>53,107 items</b>, counted by hour and day with Apache Spark. Airflow picks up each new day of orders as it lands, a model learns the pattern, and Redis keeps all 22,512 predictions ready to answer instantly.</p>
-
-  <div class="board" id="board">
-    <div class="board-head">
-      <h2 id="heat-title">Items ordered, by day and hour</h2>
-      <div class="toggle" role="group" aria-label="Measure">
-        <button type="button" data-m="items" aria-pressed="true">Items</button>
-        <button type="button" data-m="orders" aria-pressed="false">Orders</button>
-      </div>
+<header class="rind">
+  <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#0f5a2c" stroke-width="44" stroke-linejoin="round"><path d="M60-20l26 80-40 70 44 80-36 80 40 80-44 90 40 80-30 80 20 90"/><path d="M270-20l-30 90 44 60-40 90 44 70-36 90 40 80-44 80 40 90-20 90"/><path d="M490-20l30 70-44 80 40 80-40 80 44 80-36 80 40 90-40 80 20 100"/><path d="M710-20l-26 80 40 80-44 70 40 90-40 80 44 80-36 80 40 80-30 100"/><path d="M930-20l30 80-44 80 40 70-36 90 40 80-44 80 40 80-36 80 20 100"/><path d="M1140-20l-30 90 44 60-40 90 44 70-36 90 40 80-44 80 40 90-20 90"/></g></svg>
+  <div class="in top">
+    <div>
+      <h1>When do people do their shopping?</h1>
+      <p>This watermelon is a clock. It has 5,000 seeds, and each one is a real grocery order, sitting at the hour somebody made it.</p>
+      <div class="count" aria-live="polite"><b id="many"></b><span id="when"></span></div>
+      <div class="days" id="days"></div>
     </div>
-    <svg id="heat" viewBox="0 0 1100 300" role="img" aria-label="Heatmap of items ordered by day and hour"></svg>
-    <div class="legend"><span>Fewer</span><span class="ramp"></span><span>More</span><span style="margin-left:auto">The dataset numbers days 0 to 6 and does not say which weekday is day 0.</span></div>
-    <div class="tip" id="tip"></div>
+    <div class="melon"><canvas id="melon" role="img" aria-label="A round slice of watermelon used as a 24-hour clock. Most of the seeds are between 9 in the morning and 6 in the evening"></canvas></div>
   </div>
 </header>
 
-<section class="band">
-  <div class="wrap">
-    <h2>New orders arrive one day at a time</h2>
-    <p class="sub">Airflow checks for new day folders every few seconds. Each run processes only what is new, adds it to the running totals, and remembers where it left off in Redis. Here are the real recorded runs.</p>
-    <div class="runs" id="runs"></div>
-    <div class="flow">
-      <div><strong>Arrive</strong>A day's orders are copied in whole, never half-written.</div>
-      <div><strong>Aggregate</strong>Spark adds the new day to the item counts.</div>
-      <div><strong>Train</strong>A random forest learns items per hour and category.</div>
-      <div><strong>Cache</strong>Every prediction is published to Redis at once.</div>
-    </div>
+<main class="in">
+<section class="pick">
+  <div>
+    <h2>What do they buy?</h2>
+    <p id="said"></p>
+    <div class="foods" id="foods"></div>
+    <div class="key"><span><i></i>What people bought</span><span><i></i>What the computer guessed</span></div>
   </div>
+  <svg id="slice" viewBox="-260 -260 520 520" role="img"></svg>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2>What sells, and when</h2>
-    <p class="sub">Pick a category to compare real items per hour (all days combined) with what the saved model predicts.</p>
-    <div class="two">
-      <div class="panel"><ul class="bars" id="bars"></ul></div>
-      <div class="panel">
-        <div class="key"><span>Actual items</span><span class="p">Model prediction</span></div>
-        <svg id="line" viewBox="0 0 760 330" role="img" aria-label="Items per hour, actual and predicted"></svg>
-      </div>
-    </div>
-  </div>
+<section>
+  <h2>A new day turns up, and only that day gets counted</h2>
+  <p>Real orders don’t come all at once. So the program looks every few seconds for a day it hasn’t seen, counts just that one, and adds it on. These are the five times I ran it.</p>
+  <ul class="runs" id="runs"></ul>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2>Did the model earn its keep?</h2>
-    <p class="sub">Average miss per day, hour and category group, in items. Lower is better.</p>
-    <div class="verdict panel">
-      <div class="mae" id="mae"></div>
-      <p class="says" id="says"></p>
-    </div>
-  </div>
+<section>
+  <h2>Was the clever guess any good?</h2>
+  <p>Not really. This is how many items it was off by, on average. The clever one lost to just saying “the same as usual for that food”. With only one week of orders, there isn’t much more to learn.</p>
+  <ul class="miss" id="miss"></ul>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2>Checked, not assumed</h2>
-    <p class="sub">Every total was recounted independently in plain Python and matched exactly.</p>
-    <div class="checks" id="checks"></div>
-  </div>
+<section>
+  <h2>Now try running the shop</h2>
+  <p>You run a gift shop, it’s September, and you have to choose how many of each Christmas thing to buy. Then you find out what people really bought.</p>
+  <a class="game" href="christmas/">Buy for Christmas</a>
 </section>
+</main>
 
-<footer class="wrap">
-  <p>Data: <a href="https://www.kaggle.com/datasets/karthickveerakumar/orders-data">Orders Data on Kaggle</a> (Karthick Veerakumar). Built with Apache Spark 3.5, Airflow 2.10, Redis 7 and PostgreSQL in Docker Compose. It began as a university data-engineering course project. <a href="https://github.com/Michaelhoang8/basket-clock">Source on GitHub</a>.</p>
-</footer>
+<footer class="more"><div class="in">
+  <h2>Good to know</h2>
+  <ul>
+    <li>The days are only numbered 0 to 6 in the records. Nobody wrote down which one was a Monday, so I don’t guess.</li>
+    <li>Where a seed sits inside its hour is made up. The hour and the day are real.</li>
+    <li>I counted all 53,107 items a second time with a different program, and every one of the 21,574 totals matched.</li>
+    <li>The guesses were checked on the same week they were learned from, so on a new week they’d be a bit worse.</li>
+    <li>The counting is done by Apache Spark, Airflow decides when to run it, and Redis keeps all 22,512 guesses ready so an answer comes straight back.</li>
+  </ul>
+  <p>The orders are from <a href="https://www.kaggle.com/datasets/karthickveerakumar/orders-data">Orders Data on Kaggle</a>, shared by Karthick Veerakumar. It started as university coursework. <a href="https://github.com/Michaelhoang8/basket-clock">See how it’s made</a>.</p>
+</div></footer>
 
 <script>
-const NS="http://www.w3.org/2000/svg";
-const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
-const fmt=n=>n.toLocaleString("en-CA");
-const ramp=t=>{const s=[[27,64,61],[94,106,60],[181,147,63],[242,193,78]];t=Math.max(0,Math.min(1,t));const x=t*(s.length-1),i=Math.min(s.length-2,Math.floor(x)),f=x-i;return `rgb(${s[i].map((v,k)=>Math.round(v+(s[i+1][k]-v)*f)).join(",")})`};
-const tip=document.getElementById("tip"),board=document.getElementById("board");
-function showTip(ev,html){tip.innerHTML=html;const r=board.getBoundingClientRect();let x=ev.clientX-r.left+14,y=ev.clientY-r.top+14;if(x>r.width-170)x-=190;tip.style.left=x+"px";tip.style.top=y+"px";tip.style.opacity=1}
-const hideTip=()=>tip.style.opacity=0;
+const $ = (id) => document.getElementById(id), n = (x) => x.toLocaleString("en-CA"), NS = "http://www.w3.org/2000/svg", still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hour = (h) => h === 0 ? "midnight" : h === 12 ? "noon" : `${h % 12} ${h < 12 ? "am" : "pm"}`, sum = (a) => a.reduce((x, y) => x + y, 0);
+const svg = (tag, a, into) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); into.append(e); return e; };
+const at = (r, h) => { const t = h / 24 * 2 * Math.PI - Math.PI / 2; return [r * Math.cos(t), r * Math.sin(t)]; };
+const wedge = (r, a, b, full = 24) => { const p = (h) => at(r, h / full * 24).map((v) => v.toFixed(2)); return `M0 0L${p(a)}A${r} ${r} 0 ${(b - a) / full > .5 ? 1 : 0} 1 ${p(b)}Z`; };
 
-fetch("data/results.json").then(r=>r.json()).then(D=>{
-  // heatmap
-  const svg=document.getElementById("heat"),L=70,T=12,cw=(1100-L-10)/24,ch=36;
-  const cells=[];
-  for(let d=0;d<7;d++){
-    el("text",{x:L-12,y:T+d*ch+ch/2+4,"text-anchor":"end"},svg).textContent="Day "+d;
-    for(let h=0;h<24;h++){
-      const c=el("rect",{x:L+h*cw+1,y:T+d*ch+1,width:cw-2,height:ch-2,rx:4,class:"cell"},svg);
-      c.addEventListener("mousemove",ev=>{const m=cur;const v=(m==="items"?D.items_heatmap:D.orders_heatmap)[d][h];showTip(ev,`<b>${fmt(v)} ${m}</b>Day ${d}, ${String(h).padStart(2,"0")}:00`)});
-      c.addEventListener("mouseleave",hideTip);
-      cells.push([c,d,h]);
+fetch("data/results.json").then((r) => r.json()).then((D) => {
+  // Every order gets a seed. Day 0 is nearest the middle.
+  const seeds = [], IN = .14, OUT = .84;
+  D.orders_heatmap.forEach((row, d) => row.forEach((many, h) => {
+    for (let i = 0; i < many; i++) {
+      const mess = (k) => { const s = Math.sin(k * 127.1 + d * 311.7 + h * 74.7) * 43758.5; return s - Math.floor(s); }, a = (i * .618034 + d * .37 + h * .11 + (mess(i) - .5) * .09 + 1) % 1, b = (i + mess(i + .5)) / many, r2 = (IN * IN) + (OUT * OUT - IN * IN) * (d + b) / 7;
+      seeds.push({ h, d, a: h + .06 + a * .88, r: Math.sqrt(r2), lean: Math.sin(i * 12.9 + h) * .35 });
     }
+  }));
+  seeds.sort((x, y) => x.a - y.a);
+  const c = $("melon"), g = c.getContext("2d"); let day = null, over = null, swept = still ? 24 : 0;
+  function draw() {
+    const W = c.clientWidth, k = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(W * k)) c.width = c.height = Math.round(W * k);
+    g.setTransform(k, 0, 0, k, W / 2 * k, W / 2 * k); const R = W / 2 - 2, ring = (r, f) => { g.beginPath(); g.arc(0, 0, R * r, 0, 7); g.fillStyle = f; g.fill(); };
+    ring(1, "#0f5a2c"); ring(.985, "#2f9a50"); ring(.955, "#c9ec74"); ring(.93, "#effad2"); ring(.885, "#ff8f94"); ring(.868, "#ff4f63"); ring(.5, "#fb4259"); ring(.22, "#f0384f");
+    if (over !== null) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R * .868, (over / 12 - .5) * Math.PI, ((over + 1) / 12 - .5) * Math.PI); g.fillStyle = "#ff9aa0"; g.fill(); }
+    const s = R / 300;
+    for (const x of seeds) {
+      if (x.a > swept) break;
+      const on = day === null || x.d === day, [px, py] = at(x.r * R, x.a);
+      g.save(); g.translate(px, py); g.rotate(x.a / 24 * 2 * Math.PI + x.lean); g.beginPath(); g.moveTo(0, 4 * s); g.quadraticCurveTo(-3.1 * s, -2.6 * s, 0, -3.4 * s); g.quadraticCurveTo(3.1 * s, -2.6 * s, 0, 4 * s);
+      g.fillStyle = on ? "#25120f" : "rgba(255,214,206,.5)"; g.fill(); g.restore();
+    }
+    g.fillStyle = "#0f5a2c"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `${Math.max(12, 17 * s)}px Coiny`;
+    for (let h = 0; h < 24; h += 3) { const [x, y] = at(R * .91, h); g.save(); g.translate(x, y); let t = h / 24 * 2 * Math.PI; if (h > 6 && h < 18) t += Math.PI; g.rotate(t); g.fillText(hour(h), 0, 1); g.restore(); }
   }
-  for(let h=0;h<24;h+=3) el("text",{x:L+h*cw+cw/2,y:T+7*ch+16,"text-anchor":"middle"},svg).textContent=(h%12||12)+(h<12?" am":" pm");
-  let cur="items";
-  function paint(m){cur=m;const M=m==="items"?D.items_heatmap:D.orders_heatmap,mx=Math.max(...M.flat());
-    cells.forEach(([c,d,h],i)=>{c.setAttribute("fill",ramp(Math.sqrt(M[d][h]/mx)))});
-    document.getElementById("heat-title").textContent=m==="items"?"Items ordered, by day and hour":"Orders placed, by day and hour"}
-  document.querySelectorAll(".toggle button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".toggle button").forEach(x=>x.setAttribute("aria-pressed",x===b));paint(b.dataset.m)});
-  paint("items");
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){cells.forEach(([c,d,h])=>{c.style.opacity=0;setTimeout(()=>c.style.opacity=1,h*28+d*14)})}
+  const total = (h) => sum(D.orders_heatmap.filter((_, d) => day === null || d === day).map((r) => h === null ? sum(r) : r[h]));
+  function say() { $("many").textContent = n(total(over)); $("when").textContent = `orders ${over === null ? (day === null ? "in the whole week" : `on day ${day}`) : `between ${hour(over)} and ${hour((over + 1) % 24)}${day === null ? "" : ` on day ${day}`}`}`; draw(); }
+  const point = (e) => { const b = c.getBoundingClientRect(), x = e.clientX - b.left - b.width / 2, y = e.clientY - b.top - b.height / 2; const h = Math.floor(((Math.atan2(y, x) / Math.PI / 2 + 1.25) % 1) * 24), now = Math.hypot(x, y) < b.width / 2 ? h : null; if (now !== over) { over = now; say(); } };
+  c.addEventListener("pointermove", point); c.addEventListener("pointerdown", point); c.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { over = null; say(); } });
+  [null, 0, 1, 2, 3, 4, 5, 6].forEach((d) => { const b = document.createElement("button"); b.type = "button"; b.textContent = d === null ? "All week" : `Day ${d}`; b.setAttribute("aria-pressed", d === null); b.onclick = () => { day = d; for (const x of $("days").children) x.setAttribute("aria-pressed", x === b); say(); }; $("days").append(b); });
+  document.fonts.ready.then(() => { say(); if (still) return; const t0 = performance.now(); requestAnimationFrame(function go(t) { swept = Math.min(24, Math.max(0, t - t0) / 125); draw(); if (swept < 24) requestAnimationFrame(go); }); });
+  addEventListener("resize", draw);
 
-  // runs
-  const R=D.run_summary.orders_incremental,order=["incremental_complete_days_0_1_2","incremental_complete_days_3","incremental_complete_days_4_5","incremental_complete_days_6","incremental_noop"];
-  const runs=document.getElementById("runs");let seen=new Set();
-  order.forEach(k=>{const e=R[k].event,neu=new Set(e.new_days||[]);const t=new Date(R[k].run_id.split("__")[1]);
-    const div=document.createElement("div");div.className="run";
-    const label=e.event==="incremental_noop"?"Nothing new":(neu.size>1?"Days ":"Day ")+[...neu].join(", ");
-    div.innerHTML=`<h3>${label}</h3><div class="days">${[0,1,2,3,4,5,6].map(d=>`<span class="${neu.has(d)?"new":seen.has(d)?"old":""}" title="Day ${d}"></span>`).join("")}</div>
-      <p><span class="n">${e.rows?fmt(e.rows):"0"}</span> rows added</p><p>${t.toLocaleTimeString("en-CA",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"UTC"})} UTC</p>`;
-    (e.processed_days||[]).forEach(d=>seen.add(d));runs.appendChild(div)});
-
-  // bars + line
-  const bars=document.getElementById("bars"),mx=D.top_categories[0].items,line=document.getElementById("line"),cats=Object.keys(D.hourly);
-  D.top_categories.forEach(c=>{const li=document.createElement("li");const can=cats.includes(c.category);
-    li.innerHTML=`<${can?"button type=button":"div"}><span class="lab">${c.category}</span><div class="bar"><i style="width:${c.items/mx*100}%"></i></div></${can?"button":"div"}><span class="v">${fmt(c.items)}</span>`;
-    if(can){li.querySelector("button").onclick=()=>drawLine(c.category)}bars.appendChild(li)});
-  function drawLine(cat){
-    bars.querySelectorAll("li").forEach((li,i)=>li.setAttribute("aria-current",D.top_categories[i].category===cat));
-    line.innerHTML="";const S=D.hourly[cat],W=760,H=330,l=44,r=14,t=14,b=34,ymax=Math.ceil(Math.max(...S.actual,...S.predicted)/50)*50||10;
-    const X=h=>l+h*(W-l-r)/23,Y=v=>t+(H-t-b)*(1-v/ymax);
-    for(let i=0;i<=4;i++){const v=ymax*i/4;el("line",{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:"#2b5a56","stroke-width":1},line);el("text",{x:l-8,y:Y(v)+4,"text-anchor":"end"},line).textContent=fmt(Math.round(v))}
-    for(let h=0;h<24;h+=3)el("text",{x:X(h),y:H-12,"text-anchor":"middle"},line).textContent=(h%12||12)+(h<12?" am":" pm");
-    const path=a=>a.map((v,h)=>(h?"L":"M")+X(h).toFixed(1)+","+Y(v).toFixed(1)).join("");
-    el("path",{d:path(S.predicted),fill:"none",stroke:"#8fd3d1","stroke-width":2,"stroke-dasharray":"5 4"},line);
-    el("path",{d:path(S.actual),fill:"none",stroke:"#f2c14e","stroke-width":2.5},line);
-    const pk=S.actual.indexOf(Math.max(...S.actual));
-    el("circle",{cx:X(pk),cy:Y(S.actual[pk]),r:5,fill:"#f2c14e",stroke:"#143634","stroke-width":2},line);
-    el("text",{x:X(pk),y:Y(S.actual[pk])-12,"text-anchor":"middle",style:"fill:#eaf2ef;font-size:13px"},line).textContent=`Peak ${fmt(S.actual[pk])} at ${(pk%12||12)+(pk<12?" am":" pm")}`;
-    S.actual.forEach((v,h)=>{const hit=el("rect",{x:X(h)-14,y:t,width:28,height:H-t-b,fill:"transparent"},line);
-      hit.addEventListener("mousemove",ev=>{const rr=line.getBoundingClientRect(),br=board.getBoundingClientRect();tip.style.position="fixed";tip.innerHTML=`<b>${(h%12||12)+(h<12?" am":" pm")}</b>Actual ${fmt(v)} · Predicted ${S.predicted[h].toFixed(1)}`;tip.style.left=(ev.clientX+14)+"px";tip.style.top=(ev.clientY+14)+"px";tip.style.opacity=1});
-      hit.addEventListener("mouseleave",()=>{hideTip();tip.style.position="absolute"})});
+  // One food at a time, drawn as slices: the longer the slice, the more got bought in that hour.
+  const names = { "packaged vegetables fruits": "bagged salad and fruit", "packaged cheese": "cheese", "water seltzer sparkling water": "fizzy water", "fresh vegetables": "fresh veg", "fresh fruits": "fresh fruit" };
+  function food(key) {
+    const { actual, predicted } = D.hourly[key], name = names[key] || key, most = Math.max(...actual, ...predicted), long = (v) => Math.sqrt(v / most) * 226, best = actual.indexOf(Math.max(...actual)), s = $("slice");
+    s.replaceChildren(); s.setAttribute("aria-label", `${name} bought in each hour of the day`);
+    svg("circle", { r: 232, fill: "#fff" }, s);
+    actual.forEach((v, h) => v && svg("path", { d: wedge(long(v), h + .06, h + .94), fill: h === best ? "#e0324a" : "#ff4f63" }, s));
+    svg("path", { d: predicted.map((v, h) => `${h ? "L" : "M"}${at(long(v), h)}A${long(v)} ${long(v)} 0 0 1 ${at(long(v), h + 1)}`).join("") + "Z", fill: "none", stroke: "#0f5a2c", "stroke-width": 4, "stroke-dasharray": "9 7" }, s);
+    for (let h = 0; h < 24; h += 3) { const [x, y] = at(249, h); svg("text", { x, y: y + 6 }, s).textContent = hour(h).replace("midnight", "12 am").replace("noon", "12 pm"); }
+    $("said").textContent = `${n(sum(actual))} items of ${name} in a week. The busiest hour started at ${hour(best)}, with ${n(actual[best])}.`;
+    for (const b of $("foods").children) b.setAttribute("aria-pressed", b.dataset.key === key);
   }
-  drawLine(cats[0]);
+  for (const k of Object.keys(D.hourly)) { const b = document.createElement("button"); b.type = "button"; b.dataset.key = k; const t = names[k] || k; b.textContent = t[0].toUpperCase() + t.slice(1); b.onclick = () => food(k); $("foods").append(b); }
+  food("fresh fruits");
 
-  // verdict
-  const m=D.model,rows=[["Random forest (the pipeline's model)",m.mae_model,"model"],["Each category's own average",m.mae_category_mean,"best"],["One average for everything",m.mae_global_mean,""]],mmx=Math.max(...rows.map(r=>r[1]));
-  document.getElementById("mae").innerHTML=rows.map(([n,v,c])=>`<div class="row ${c}"><span>${n}</span><div class="track"><i style="width:${v/mmx*100}%"></i></div><b>${v.toFixed(2)}</b></div>`).join("");
-  document.getElementById("says").innerHTML=`The model misses by <em>${m.mae_model.toFixed(2)} items</em> on average, about a third less than one flat guess, but slightly <em>more</em> than simply using each category's own average. The pipeline's value is fresh, instantly served numbers; a better model would need more than a week of orders. These are in-sample errors on the training data.`;
+  const seen = new Set();
+  for (const k of ["incremental_complete_days_0_1_2", "incremental_complete_days_3", "incremental_complete_days_4_5", "incremental_complete_days_6", "incremental_noop"]) {
+    const e = D.run_summary.orders_incremental[k].event, fresh = e.new_days || [], li = document.createElement("li"), s = svg("svg", { viewBox: "-52 -52 104 104", "aria-hidden": "true" }, li);
+    svg("circle", { r: 51, fill: "#1d7a3e" }, s); svg("circle", { r: 45, fill: "#effad2" }, s);
+    for (let d = 0; d < 7; d++) if (seen.has(d) || fresh.includes(d)) svg("path", { d: wedge(40, d + .05, d + .95, 7), fill: fresh.includes(d) ? "#ff4f63" : "#ffb9b9" }, s);
+    const b = document.createElement("strong"), t = document.createElement("span"); b.textContent = fresh.length ? `Day ${fresh.join(", ").replace(/, (\d)$/, " and $1")}`.replace(/^Day (?=\d.*\D)/, "Days ") : "Nothing new";
+    t.textContent = fresh.length ? `${n(e.rows)} totals added` : "So it did nothing"; li.append(b, t); fresh.forEach((d) => seen.add(d)); $("runs").append(li);
+  }
 
-  // checks
-  const v=D.aggregation_verification;
-  document.getElementById("checks").innerHTML=[
-    [fmt(v.full.items),"items recounted and matched exactly"],[fmt(v.full.groups),"day, hour and category groups"],["27","automated tests passing"],[fmt(D.run_summary.orders_cache.cache_refreshed.event.published_keys),"predictions published to Redis together"]
-  ].map(([n,t])=>`<div class="check"><div class="n">${n}</div><p>${t}</p></div>`).join("");
+  const M = D.model;
+  for (const [t, v] of [["Same as usual for that food", M.mae_category_mean], ["The clever guess, a random forest", M.mae_model], ["The same number for everything", M.mae_global_mean]]) { const li = document.createElement("li"), i = document.createElement("i"); li.append(t, i); i.textContent = v.toFixed(2); i.style.width = `${v / M.mae_global_mean * 100}%`; $("miss").append(li); }
 });
 </script>
 </body>

@@ -1,0 +1,42 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: pip install -q -r requirements.txt
+      - run: python -m pytest -q tests
+        env:
+          PYTHONPATH: .
+          SPARK_LOCAL_IP: 127.0.0.1
+  page:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Click through the pages in a real browser
+        run: |
+          pip install -q playwright pillow && playwright install --with-deps chromium
+          python -m http.server 8000 -d docs > /dev/null 2>&1 & echo $! > /tmp/pid
+          sleep 1; python scripts/browser_check.py http://localhost:8000/; kill "$(cat /tmp/pid)"
