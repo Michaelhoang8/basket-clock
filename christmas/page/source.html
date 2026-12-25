@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy for Christmas</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2");font-weight:100 700}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:100 900}
+:root{--berry:#a50f35;--deep:#5e0620;--pink:#ffd0dc;--pale:#fff1f4;--pine:#0d4b3c;--sun:#ffb81c;--ink:#2d0610}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pale);color:var(--ink);font:450 1.1rem/1.58 Text,sans-serif}
+header{background:var(--berry);color:#fff;padding:clamp(28px,5vw,64px) clamp(18px,5vw,80px) 0;overflow:hidden}
+header>div{max-width:1280px;margin:auto}
+h1,h2{font-family:Show,serif;margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(3.5rem,11.5vw,10.4rem);line-height:.9;letter-spacing:-.03em}
+h2{font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.05;letter-spacing:-.015em}
+p{max-width:64ch;margin:.9rem 0;text-wrap:pretty}
+header p{font-size:1.28rem;max-width:50ch;margin:1.6rem 0 0}
+.paper{display:block;width:100vw;margin-left:calc(-1*clamp(18px,5vw,80px));height:96px;margin-top:clamp(26px,4vw,48px)}
+main{max-width:1360px;margin:auto;padding:0 clamp(16px,4vw,40px) 40px}
+section{padding-top:clamp(44px,6vw,84px)}
+.step{display:flex;flex-wrap:wrap;gap:6px 30px;align-items:end;justify-content:space-between}
+.tags{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:26px 0}
+.tag{background:#fff;padding:20px 22px 18px;clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,0 100%);position:relative}
+.tag:after{content:"";position:absolute;right:29px;top:29px;width:18px;height:18px;border-radius:50%;background:var(--pale)}
+.tag h3{margin:0 54px 0 0;font-size:1.22rem;line-height:1.22;min-height:2.44em;font-weight:750;text-wrap:balance}
+.tag canvas{width:100%;height:96px;display:block;margin:10px 0 4px}
+.tag .n{font-size:2.3rem;font-weight:800;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tag small{font-size:1rem}
+.tag output{font-weight:750}
+.tag .end{margin:6px 0 0;font-weight:650;min-height:1.6em}
+.short{color:var(--berry)}.over{color:#8a4b00}.good{color:var(--pine)}
+input[type=range]{width:100%;height:38px;margin:0;accent-color:var(--berry);display:block}
+button{font:750 1.1rem/1.2 Text,sans-serif;min-height:54px;padding:14px 26px;border:0;background:var(--pine);color:#fff;cursor:pointer}
+button:hover{background:var(--deep)}
+:focus-visible{outline:4px solid #1b6ef3;outline-offset:3px}
+.till{background:var(--pine);color:#fff;padding:26px clamp(18px,3vw,36px);display:grid;grid-template-columns:repeat(3,1fr);gap:16px 34px;margin-top:22px}
+.till b{display:block;font:600 clamp(2.4rem,5vw,4rem)/1.05 Show,serif;font-variant-numeric:tabular-nums}
+.till p{grid-column:1/-1;margin:4px 0 0;font-size:1.16rem}
+#slope{display:block;width:100%;height:620px;margin-top:18px}
+.rules{display:grid;gap:14px;margin:26px 0 8px}
+.rule{display:grid;grid-template-columns:minmax(210px,21rem) 1fr;gap:6px 22px;align-items:center}
+.rule strong{line-height:1.25;font-weight:700}
+.rule div{height:62px;background:var(--pink);position:relative}
+.rule i{position:absolute;inset:0 auto 0 0;background:var(--berry);transition:width .35s}
+.rule.top i{background:var(--pine)}
+.rule span{position:absolute;inset:0 12px;display:flex;align-items:center;color:#fff;font-weight:700;gap:18px;white-space:nowrap}
+.rule span.out{color:var(--ink)}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 34px;margin-top:22px}
+.sliders label{font-weight:700}
+footer{max-width:1360px;margin:auto;padding:30px clamp(16px,4vw,40px) 60px;font-size:1rem}
+a{color:inherit}
+@media(max-width:940px){.tags{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.tags,.sliders,.till{grid-template-columns:1fr}.rule{grid-template-columns:1fr}.tag h3{min-height:0}.rule div{height:auto;background:none}.rule i{position:static;display:block;height:34px}.rule span,.rule span.out{position:static;color:var(--ink);gap:14px;padding-top:4px}#slope{height:520px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div>
+<h1>Buy for Christmas</h1>
+<p>It’s 1 September 2011 and you’re the buyer for a real British gift shop. Order too little and shelves go empty. Order too much and you’re selling tinsel in January.</p>
+</div><svg class="paper" id="paper" aria-hidden="true"></svg></header>
+<main>
+<section aria-labelledby="a">
+<div class="step"><h2 id="a">Place your order</h2></div>
+<p id="how" aria-live="polite"></p>
+<div class="tags" id="tags"></div>
+<button id="go"></button>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="b">
+<h2 id="b">Last year’s stars rarely shine twice</h2>
+<p id="stars"></p>
+<canvas id="slope" role="img"></canvas>
+</section>
+
+<section aria-labelledby="c">
+<h2 id="c">Order half, then look</h2>
+<p>Here’s each way of ordering, tried on all <span id="count"></span> items. Waiting four weeks to see what sells beats guessing up front. It works less well the longer the second order takes to arrive.</p>
+<div class="rules" id="rules"></div>
+<div class="sliders">
+<div><label for="wait">Second order takes <output id="wv"></output></label><input type="range" id="wait" min="0" max="8" value="2"></div>
+<div><label for="cost">Each item costs you <output id="cv"></output> of its price</label><input type="range" id="cost" min="25" max="75" step="5" value="50"></div>
+<div><label for="worth">Leftovers fetch <output id="lv"></output> of the price</label><input type="range" id="worth" min="0" max="50" step="5" value="25"></div>
+</div>
+</section>
+</main>
+<footer>
+<p>Every sale is real: <a href="https://doi.org/10.24432/C5CG6D">Online Retail II</a> by Daqing Chen, UCI Machine Learning Repository (CC BY 4.0), cut down to the Christmas items. The records show prices but not what the shop paid, so the cost and the value of leftovers are yours to set. They also show what sold, not what people wanted, so an item that ran out in 2011 looks less popular than it was.</p>
+</footer>
+<script type="module">
+const D=@@DATA@@;
+@@CODE@@
+</script>
+</html>

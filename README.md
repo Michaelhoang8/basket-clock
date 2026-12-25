@@ -6,6 +6,43 @@
 
 ![Heatmap of 53,107 grocery items by day and hour](docs/media/hero.png)
 
+## Buy for Christmas
+
+You're the buyer for a real British gift shop. It's 1 September, and you decide how many of each Christmas
+item to order. Then the season plays out with the sales that really happened.
+
+**[Play it here](https://michaelhoang8.github.io/basket-clock/christmas/)**
+
+![Ordering six Christmas items, seeing four weeks of sales, then finding out what sold out and what was left over](docs/media/christmas.webp)
+
+- **Last year's best sellers mostly slip.** 16 of the top 20 items of 2010 sold less in 2011.
+- **Copying last year goes wrong both ways.** It misses 28% of the sales and still leaves 30% of the stock unsold.
+- **Ordering half and then looking works better.** Four weeks of sales, then a second order, makes about 11% more
+  profit on the same 97 items. If that second order takes eight weeks to arrive, it does worse than copying last year.
+
+<details>
+<summary>How it works and where it falls short</summary>
+
+- The season runs from 1 September to 9 December, because the records stop on 9 December 2011. An item counts as
+  Christmas if its name says so. The 97 items sold at least 200 units in 2010 and were still on sale in 2011.
+- The second order averages two guesses for the rest of the season: the same as last year, and this year's first
+  four weeks scaled up by how the whole range sold last year. That even split was picked in advance and not tuned,
+  but it has only been tried on one Christmas.
+- The records show prices, not what the shop paid. Profit assumes each item costs half its price and leftovers fetch
+  a quarter of it. Both can be changed on the page.
+- Records show what sold, not what people wanted. If an item ran out in 2011, its real demand was higher.
+- Orders that were cancelled in full are left out. The two yearly files repeat the first nine days of December 2010,
+  which are counted once.
+- The tests rebuild the item figures from the sales file and run all three rules in a separate Python version.
+
+Rebuild the page with `python -m christmas.build`. `christmas/prepare.py` makes the sales file from the originals.
+
+Data: Chen, D. (2012). [Online Retail II](https://doi.org/10.24432/C5CG6D). UCI Machine Learning Repository,
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cut down to Christmas items and added up by day.
+Typefaces: Kalnia and Albert Sans (SIL Open Font License).
+
+</details>
+
 ## What it does
 
 | Stage | What happens | Where |
